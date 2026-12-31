@@ -1,0 +1,60 @@
+/* ===== CORES E BASE ===== */
+/* Variáveis de cor: mude aqui para trocar o tema. Também reserva o espaço das barras do celular */
+:root{color-scheme:dark;--bg:#17123a;--card:#ffffff12;--line:#ffffff2b;--text:#f3f0ff;--mut:#bdb5e6;--gold:#ffc857;--pink:#ff6b9a;--mint:#6fe7d2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Padding e borda contam dentro do tamanho dos elementos */
+*{box-sizing:inherit}
+/* Fundo, cor e fonte do texto */
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 'Bricolage Grotesque',system-ui,sans-serif}
+/* Coluna central do conteúdo */
+main{max-width:640px;margin:auto;padding:32px 18px}
+/* ===== TEXTOS ===== */
+h1{font-size:clamp(2.6rem,11vw,4.6rem);line-height:1;margin:0 0 8px;font-weight:800}
+h2{margin:0 0 12px}
+p{color:var(--mut)}
+/* ===== LIQUID GLASS (seções e menu) ===== */
+/* backdrop-filter desfoca o que está atrás; box-shadow cria o brilho do vidro */
+section,nav{background:linear-gradient(135deg,#ffffff1f,#ffffff08);border:1px solid #ffffff38;border-radius:26px;box-shadow:inset 0 1px 1px #fff8,inset 0 -8px 20px #ffffff0d,0 18px 40px #0005;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+/* Espaçamento das seções */
+section{padding:22px;margin-top:28px;scroll-margin-top:80px}
+/* ===== MENU E LINKS ===== */
+/* sticky: o menu fica fixo no topo ao rolar */
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:2;display:flex;flex-wrap:wrap;justify-content:space-around;padding:9px;margin-bottom:28px}
+a{color:var(--text);text-underline-offset:4px}
+nav a{padding:2px 8px;font-weight:600}
+/* Redes sociais e tamanho dos ícones */
+.links a{display:inline-block;margin:6px 18px 0 0;font-size:1.1rem}
+.links svg{width:1.5em;height:1.5em;vertical-align:middle}
+/* Código do jogo */
+#code{font-size:15px;white-space:pre-wrap}
+/* ===== FUNDO DECORATIVO ===== */
+/* Bolhas coloridas desfocadas */
+#bg i{position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(30px);opacity:.55}
+main{position:relative}
+/* Fica atrás de tudo e não bloqueia cliques */
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+/* Desenhos e trechos de código */
+#bg svg{width:100%;height:100%;fill:none;stroke:#8f82d8;stroke-width:2;opacity:.35}
+#bg pre{position:absolute;margin:0;font:13px/1.7 'JetBrains Mono',monospace;color:#8f82d8;opacity:.45}
+/* Em telas menores, esconde os trechos de código do fundo */
+@media(max-width:900px){#bg pre{display:none}}
+/* ===== CONTAGEM REGRESSIVA ===== */
+#count{font:clamp(1.6rem,7vw,2.6rem) 'JetBrains Mono',monospace;color:var(--gold)}
+/* ===== BOTÕES E CAMPOS ===== */
+button,input{font:inherit;border-radius:4px;padding:11px 18px;border:1px solid var(--line)}
+button{background:var(--gold);color:#241a00;font-weight:600;cursor:pointer;box-shadow:3px 3px 0 #000a;margin:6px 6px 0 0}
+button:disabled{opacity:.5}
+input{width:100%;background:#0003;color:var(--text);margin-top:8px}
+/* Contorno para quem navega pelo teclado */
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+/* ===== ROLETA ===== */
+.wheel{position:relative;width:min(100%,320px);margin:auto}
+/* transition controla a duração do giro (4s) */
+.wheel canvas{width:100%;display:block;transition:transform 4s cubic-bezier(.15,.8,.15,1)}
+/* Seta que aponta o resultado */
+.wheel:before{content:"▼";position:absolute;left:50%;top:-12px;translate:-50%;z-index:1;font-size:26px}
+/* ===== CAIXAS DE SAÍDA (terminal) ===== */
+.out{font:14px/1.6 'JetBrains Mono',monospace;background:#0d0a26;border-left:3px solid var(--mint);padding:14px;margin-top:14px;white-space:pre-wrap;min-height:3em;overflow-wrap:anywhere}
+/* Camada dos fogos, por cima da tela */
+#fx{position:fixed;inset:0;pointer-events:none}
+/* Desliga o giro animado para quem prefere menos movimento */
+@media(prefers-reduced-motion:reduce){.wheel canvas{transition:none}}
