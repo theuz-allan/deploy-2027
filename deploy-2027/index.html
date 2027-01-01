@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <!-- ===== CONFIGURAÇÕES DA PÁGINA (não aparecem na tela) ===== -->
+  <!-- Permite acentos e símbolos -->
+  <meta charset="utf-8">
+  <!-- Ajusta a página para celulares -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Nome que aparece na aba do navegador -->
+  <title>Deploy 2027</title>
+  <!-- Descrição do site (usada na busca do Claude) -->
+  <meta name="claude:search" content="Site de ano novo para devs, em português. Tem contagem regressiva para 2027, um jogo de completar código que gera commits, roleta de como será o ano, gerador de mensagens de feliz ano novo, links para redes sociais, com fogos feitos de símbolos de código.">
+  <!-- Fontes do Google: Bricolage (textos) e JetBrains Mono (códigos) -->
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <!-- Arquivo de estilos (cores, tamanhos, liquid glass) -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Ícone da aba: o caminho deve ser igual ao nome da pasta -->
+  <link rel="icon" type="image/png" href="assests/img/logo.png">
+
+</head>
+<body>
+    <!-- ===== FUNDO DECORATIVO ===== -->
+    <div id="bg" aria-hidden="true">
+    <!-- Bolhas coloridas (cor e posição no style) -->
+    <i style="background:#ff6b9a;top:8%;left:8%"></i><i style="background:#6fe7d2;top:45%;right:6%"></i><i style="background:#8b5cf6;bottom:-5%;left:30%"></i>
+    <!-- Desenhos do fundo -->
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <!-- Linha de commits estilo git -->
+    <path d="M90 0V800M90 140C90 190 160 180 160 230V470C160 520 90 510 90 560"/><circle cx="90" cy="140" r="9"/><circle cx="160" cy="300" r="9"/><circle cx="160" cy="410" r="9"/><circle cx="90" cy="560" r="9"/><circle cx="90" cy="700" r="9"/>
+    <!-- Janela de programa -->
+    <path d="M960 90h190v130H960zM960 118h190M975 104h4M990 104h4M1005 104h4M980 145h70M995 167h110M995 189h60"/>
+    <!-- Xícara de café -->
+    <path d="M1040 520h120v75a40 40 0 0 1-40 40h-40a40 40 0 0 1-40-40zM1160 540a28 28 0 0 1 0 55M1070 500c-18-25 18-30 0-55M1115 500c-18-25 18-30 0-55"/>
+    <!-- Estrelas -->
+    <path d="M230 80v24M218 92h24M880 330v18M871 339h18M300 690v18M291 699h18M930 730v24M918 742h24M1130 320v16M1122 328h16"/>
+    <!-- Símbolos de código -->
+    <text x="955" y="440" font-size="90" font-family="monospace">{ }</text><text x="190" y="660" font-size="60" font-family="monospace">&lt;/&gt;</text>
+    </svg>
+    <!-- Trecho de código do lado esquerdo -->
+    <pre style="left:3%;top:30%">// TODO 2027
+    if (bug) {
+      respirar();
+      debugar();
+    }</pre>
+    <!-- Terminal do lado direito -->
+    <pre style="right:3%;top:34%">$ npm run 2027
+      &gt; sonhos@1.0.0
+      &gt; build ok</pre>
+    </div>
+    <!-- Área onde os fogos são desenhados (script.js) -->
+    <canvas id="fx"></canvas>
+  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+  <main>
+      <!-- Menu: cada href leva à seção com o mesmo id -->
+      <nav aria-label="Seções"><a href="#desafio">Desafio</a><a href="#roleta">Roleta</a><a href="#mensagem">Mensagem</a><a href="#redes">Redes</a></nav>
+      <!-- Cabeçalho -->
+      <h1>Deploy 2027</h1>
+      <p>Seu ano novo está indo para produção.</p>
+      <!-- Contagem regressiva (preenchida pelo script.js) -->
+      <div id="count" aria-live="off"></div>
+      <!-- Nome usado na mensagem de ano novo -->
+      <input id="nome" placeholder="Seu nome de dev" aria-label="Seu nome de dev" maxlength="30">
+      <!-- Chama a função festa() do script.js -->
+      <button onclick="festa()">Soltar fogos</button>
+
+    <!-- ===== JOGO DE COMPLETAR O CÓDIGO ===== -->
+    <section id="desafio">
+      <h2>Conserte o código para commitar 2027</h2>
+      <!-- Número da fase e linguagem -->
+      <p id="fase"></p>
+      <!-- Código com o trecho faltando (perguntas ficam na lista F do script.js) -->
+      <div class="out" id="code"></div>
+      <!-- Campo da resposta -->
+      <input id="resp" aria-label="Trecho que falta" placeholder="O que vai no lugar de ___ ?" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <!-- Botões de conferir e de dica -->
+      <button id="ok">Fazer commit</button><button id="dica">Ver dica</button>
+      <!-- Aviso de acerto, erro ou dica -->
+      <p id="aviso" aria-live="polite"></p>
+      <!-- Meta pessoal do visitante -->
+      <input id="meta" placeholder="Commite também uma meta sua" aria-label="Sua meta para 2027">
+      <button onclick="commit()">Commitar meta</button>
+      <!-- Histórico de commits -->
+      <div class="out" id="log">$ git log
+      nenhum commit ainda</div>
+    </section>
+
+    <!-- ===== ROLETA ===== -->
+    <section id="roleta">
+      <h2>Como vai ser seu 2027?</h2>
+      <!-- A roleta é desenhada aqui (opções na lista R do script.js) -->
+      <div class="wheel"><canvas id="w" width="640" height="640"></canvas></div>
+      <button id="spin">Girar roleta</button>
+      <!-- Resultado da previsão -->
+      <div class="out" id="sorte" aria-live="polite">Gire para rodar a previsão.</div>
+    </section>
+
+    <!-- ===== MENSAGEM DE ANO NOVO ===== -->
+    <section id="mensagem">
+      <h2>Feliz ano novo, dev</h2>
+      <!-- Texto da mensagem (lista M do script.js) -->
+      <div class="out" id="msg" aria-live="polite"></div>
+      <button onclick="nova()">Outra mensagem</button>
+      <button onclick="copiar(this,'msg')">Copiar mensagem</button>
+    </section>
+
+    <!-- ===== REDES SOCIAIS ===== -->
+    <section id="redes" class="links">
+      <h2>Matheus Allan</h2>
+      <!-- Para trocar um link, altere o href. Os ícones <i> vêm do Font Awesome -->
+      <a href="https://github.com/theuz-allan" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a><a href="https://www.linkedin.com/in/matheusallan/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a><a href="https://www.instagram.com/theuz.allan/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+      <p><i class="fa-brands fa-discord" aria-hidden="true"></i> Discord: theus7416</p>
+    </section>
+    </main>
+    <!-- ===== SCRIPTS (ficam no fim para o HTML carregar antes) ===== -->
+    <!-- Ícones do Font Awesome (precisam de internet) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+    <!-- Lógica do site: contagem, jogo, roleta, mensagens e fogos -->
+    <script src="script.js"></script>
+</body>
+</html>
